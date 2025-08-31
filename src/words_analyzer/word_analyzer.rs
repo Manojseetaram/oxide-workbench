@@ -5,6 +5,8 @@ pub fn file_string()-> String{
  
 }
 
+
+
 pub fn file_operation(){
    let content = file_string();//own the string
    let mut freq : HashMap<&str, usize> = HashMap::new();
@@ -24,8 +26,26 @@ pub fn file_operation(){
    }
    fs::write("word_ferq.txt", output).expect("Unbale to red the string");
 }
+// 2. Line and lenght count how many chars are there also including space
+pub fn count_lines<'a>(s : &'a String)-> HashMap<&'a str , usize>{
+    let mut line_map: HashMap<&'a str,usize> = HashMap::new();
+    
+    for i in s.lines(){
+      line_map.insert(i, i.len());
+    }
+    line_map
+
+    
+}
+pub fn lenth_word(){
+    let content = file_string();
+    let fqrt = count_lines(&content);
+    println!("{:?}", fqrt);
+}
 
 pub fn analyzer_operation(){
-
+ 
  file_operation();
+lenth_word();
+
 }
