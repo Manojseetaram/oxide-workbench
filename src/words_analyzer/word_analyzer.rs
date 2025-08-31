@@ -41,6 +41,11 @@ pub fn lenth_word(){
     let content = file_string();
     let fqrt = count_lines(&content);
     println!("{:?}", fqrt);
+    let mut output = String::new();
+    for (i , count) in &fqrt{
+        output.push_str(&format!("{} , {}" , i , count));
+    }
+    fs::write("count.txt", output).expect("Unbale to word count")
 }
 
 pub fn analyzer_operation(){
