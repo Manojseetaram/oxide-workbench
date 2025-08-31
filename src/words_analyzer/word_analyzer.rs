@@ -17,6 +17,12 @@ pub fn file_operation(){
    for (i , count) in &freq{
     println!("{} {}" , i , count);
    }
+   //NOW I SAVE THE INPUT.TXT STRING IN ANOTHER FILE 
+   let mut output = String::new();
+   for (i , count) in &freq{
+    output.push_str(&format!("{} {} \n" , i , count));
+   }
+   fs::write("word_ferq.txt", output).expect("Unbale to red the string");
 }
 
 pub fn analyzer_operation(){
