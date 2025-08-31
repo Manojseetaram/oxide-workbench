@@ -15,8 +15,13 @@ pub fn count_chars(){
         println!("{} {}" , i , count)
     }
 
-    
-   
+    let mut output = String::new();
+
+    for (i , count) in  &fqrt {
+   output.push_str(&format!("{} {} \n " , i , count));
+    }
+
+   fs::write("chars.txt", output).expect("Unbale to the read the chars")
 
 }
 pub fn char_analyzer(){
