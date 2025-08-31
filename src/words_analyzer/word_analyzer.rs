@@ -2,7 +2,7 @@ use std::{collections::HashMap, fs};
 
 pub fn file_string()-> String{
  fs::read_to_string("input.txt").expect("Anable to read filter")
-
+ 
 }
 
 pub fn file_operation(){
