@@ -1,3 +1,5 @@
+mod words_analyzer;
+
 fn main() {
-    println!("Hello, world!");
+ words_analyzer::word_analyzer::analyzer_operation()
 }
