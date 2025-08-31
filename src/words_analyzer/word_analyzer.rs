@@ -1,3 +1,25 @@
+use std::{collections::HashMap, fs};
+
+pub fn file_string()-> String{
+ fs::read_to_string("input.txt").expect("Anable to read filter")
+
+}
+
+pub fn file_operation(){
+   let content = file_string();//own the string
+   let mut freq : HashMap<&str, usize> = HashMap::new();
+   //read the file 
+   for i in content.split_whitespace(){
+    //count the string word
+    *freq.entry(i).or_insert(0) += 1;
+   }
+//print the file and
+   for (i , count) in &freq{
+    println!("{} {}" , i , count);
+   }
+}
+
 pub fn analyzer_operation(){
-    println!("Hello manoj")
+
+ file_operation();
 }
